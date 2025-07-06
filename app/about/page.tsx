@@ -8,7 +8,7 @@ const About = () => {
     {
       title: "Why We Built VideoGrab",
       date: "December 15, 2024",
-      excerpt: "Our mission to make video downloading simple, fast, and accessible for everyone.",
+      excerpt: "Our is mission to make video downloading simple, fast, and accessible for everyone.",
       content: "We noticed that most video downloaders were either too complicated, filled with ads, or didn't support multiple platforms. VideoGrab was born from the idea that downloading videos should be as simple as pasting a URL."
     },
     {
