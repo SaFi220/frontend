@@ -200,8 +200,16 @@ const handleDownload = async () => {
             <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-sm font-medium mb-6 animate-fade-in">
               <Shield className="h-7 w-6 mr-4" />
               <h1 className='text-xl md:text-2xl'>No Ads • No Viruses • No Problems</h1>
+              </div>
+              <div>
+              <a
+              href="#"
+              className="inline-flex items-center px-8 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
+            >
+              <Heart className="h-5 w-5 mr-2" />
+              Donate Here
+            </a>
             </div>
-            
             <h1 className="text-4xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight animate-fade-in">
               Download Videos Ad Free
               <span className="block bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
