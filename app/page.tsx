@@ -13,11 +13,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { platform } from 'os';
+import { saveAs } from 'file-saver';
 
 const Index = () => {
   const [url, setUrl] = useState('');
   const [activeTab, setActiveTab] = useState('youtube');
   const [format, setFormat] = useState('mp4-1080p');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
 
   const platforms = [
     { id: 'youtube', name: 'YouTube', icon: Youtube, color: 'text-red-500', bgColor: 'bg-red-50' },
@@ -59,11 +63,79 @@ const Index = () => {
     }
   ];
 
-  const handleDownload = () => {
-    if (!url.trim()) return;
-    // Download logic would go here
-    console.log(`Downloading from ${activeTab}: ${url} in format: ${format}`);
-  };
+
+
+const handleDownload = async () => {
+  setMessage('');
+  setError('');
+
+  if (!url.trim()) {
+    setError("Please enter a URL!");
+    return;
+  }
+
+  let isValidUrl = false;
+  try {
+    const urlObj = new URL(url);
+    if (urlObj.protocol === 'http:' || urlObj.protocol === 'https:') {
+      isValidUrl = true;
+    } else {
+      setError("Invalid URL protocol. Must be http:// or https://");
+      return;
+    }
+  } catch (e) {
+    setError("Invalid URL format. Please enter a complete and valid URL.");
+    console.error("URL validation error:", e);
+    return;
+  }
+
+  if (!format) {
+    setError("Please select a download format");
+    return;
+  }
+
+  try {
+    const dataToSend = {
+      url,
+      format,
+      platform: platforms.find(p => p.id === activeTab)?.name || 'Unknown',
+    };
+
+    
+    const response = await fetch('http://localhost:5000/youtube', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dataToSend),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      setError(errorData.error || "Failed to start download.");
+      return;
+    }
+
+    const respData = await response.json();
+    const filename = respData.filename;
+    if (!filename) {
+      setError("No filename received from server.");
+      return;
+    }
+
+    
+    const downloadUrl = `http://localhost:5000/downloads/${encodeURIComponent(filename)}`;
+    const a = document.createElement('a');
+    a.href = downloadUrl;
+    a.download = filename; 
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setMessage(`Download started: ${filename}`);
+  } catch (err) {
+    setError("Network error or download failed.");
+    console.error(err);
+  }
+};
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
