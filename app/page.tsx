@@ -121,23 +121,46 @@ const Index = () => {
         </div>
       </nav>
 
+
       {/* Hero Section */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
-        <div className="text-center mb-12">
-          <h1 className="sm:text-4xl font-extrabold text-gray-800 leading-tight tracking-tight mb-8">
-            <span className="inline-block text-blue-700">No Ads, No Viruses, No Problems!</span>
-          </h1>
-          <h1 className="sm:text-4xl font-bold text-gray-900 mb-6">Keep This Site Free By Supporting Us <a href=''className='block mt-6 text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 transition-all duration-300 transform hover:scale-105 inline-block text-4xl font-bold px-4 py-2 rounded-xl shadow-lg hover:shadow-xlt'>DONATE HERE</a>
-          </h1>
-          <h1 className="md:text-4xl font-bold text-gray-900 mb-6">
-            Download Videos for Free 
-            <span className="block bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              From Any Platform!
-            </span>
-          </h1>
-          <p className="text-2xl text-gray-600 max-w-2xl mx-auto">
-            support us to keep the site ad free through this link: <a href=''className='block mt-6 text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 transition-all duration-300 transform hover:scale-105 inline-block text-4xl font-bold px-4 py-2 rounded-xl shadow-lg hover:shadow-xl'>SUPPORT VIDEOGRAB</a>
-          </p>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24">
+        <div className="text-center mb-16">
+          {/* Main Headline */}
+          <div className="mb-8">
+            <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-sm font-medium mb-6 animate-fade-in">
+              <Shield className="h-7 w-6 mr-4" />
+              <h1 className='text-xl md:text-2xl'>No Ads • No Viruses • No Problems</h1>
+            </div>
+            
+            <h1 className="text-4xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight animate-fade-in">
+              Download Videos Ad Free
+              <span className="block bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+                From Any Platform
+              </span>
+            </h1>
+            
+            <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed animate-fade-in">
+              Fast, secure, and completely free video downloads with support for HD, 4K, and audio formats
+            </p>
+          </div>
+
+          {/* Support Section */}
+          <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-8 mb-12 max-w-3xl mx-auto animate-fade-in">
+            <div className="flex items-center justify-center mb-4">
+              <Heart className="h-6 w-6 text-red-500 mr-2" />
+              <span className="text-lg font-semibold text-gray-800">Keep VideoGrab Free</span>
+            </div>
+            <p className="text-gray-600 mb-6">
+              Help us maintain this service without ads or subscriptions
+            </p>
+            <a
+              href="#"
+              className="inline-flex items-center px-8 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
+            >
+              <Heart className="h-5 w-5 mr-2" />
+              Donate Here
+            </a>
+          </div>
         </div>
 
         {/* Download Form */}
