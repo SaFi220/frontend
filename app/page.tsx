@@ -32,10 +32,7 @@ const Index = () => {
   ];
 
   const mp4Formats = [
-    { value: 'mp4-4k', label: '4K (2160p)' },
-    { value: 'mp4-1080p', label: 'Full HD (1080p)' },
-    { value: 'mp4-720p', label: 'HD (720p)' },
-    { value: 'mp4-480p', label: 'SD (480p)' },
+    { value: 'mp4-1080p', label: 'Full HD (1080p)' }, 
   ];
 
   const mp3Formats = [
@@ -101,7 +98,8 @@ const handleDownload = async () => {
       platform: platforms.find(p => p.id === activeTab)?.name || 'Unknown',
     };
 
-    
+    console.log(dataToSend);
+
     const response = await fetch('http://localhost:5000/youtube', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -212,7 +210,7 @@ const handleDownload = async () => {
             </h1>
             
             <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed animate-fade-in">
-              Fast, secure, and completely free video downloads with support for HD, 4K, and audio formats
+              Fast, secure, and completely ad free video downloads with support for HD, 4K, and audio formats
             </p>
           </div>
 
