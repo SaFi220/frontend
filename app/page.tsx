@@ -59,6 +59,7 @@ const Index = () => {
       description: 'Support for HD, 4K and multiple format options'
     }
   ];
+  var site = "";
 
 
 
@@ -100,7 +101,32 @@ const handleDownload = async () => {
 
     console.log("Starting download:", dataToSend);
 
-    const response = await fetch('http://localhost:5000/youtube', {
+    if(platforms.find(p => p.id === activeTab)?.name=== "YouTube")
+    {
+       site = 'http://localhost:5000/youtube';
+    }
+    if(platforms.find(p => p.id === activeTab)?.name === "Twitch")
+    {
+      site = 'http://localhost:5002/twitch';
+    }
+
+    if(platforms.find(p => p.id === activeTab)?.name === "Instagram")
+    {
+      site = 'http://localhost:5003/instagram';
+    }
+
+    if(platforms.find(p => p.id === activeTab)?.name === "TikTok")
+    {
+      site = 'http://localhost:5004/tiktok';
+    }
+
+    if(platforms.find(p => p.id === activeTab)?.name === "Kick")
+    {
+      site = 'http://localhost:5005/kick';
+    }
+
+
+    const response = await fetch(site, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dataToSend),
