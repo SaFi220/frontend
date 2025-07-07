@@ -131,13 +131,10 @@ const handleDownload = async () => {
 
     
     try {
-      const notifyResponse = await fetch('http://localhost:5000/cleaner', {
+      const notifyResponse = await fetch('http://localhost:5001/cleaner', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          filename,
-          status: "completed",
-        }),
+        body: JSON.stringify({status: "completed" }),
       });
 
       if (!notifyResponse.ok) {
@@ -154,13 +151,10 @@ const handleDownload = async () => {
     console.error(err);
 
 
-    await fetch('http://localhost:5000/cleaner', {
+    await fetch('http://localhost:5001/cleaner', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        filename: null,
-        status: "failed",
-      }),
+      body: JSON.stringify({status: "failed"}),
     }).catch(e => console.error("Failed to notify server about failed download:", e));
   }
 };
