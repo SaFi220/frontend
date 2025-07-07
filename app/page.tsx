@@ -98,7 +98,7 @@ const handleDownload = async () => {
       platform: platforms.find(p => p.id === activeTab)?.name || 'Unknown',
     };
 
-    console.log(dataToSend);
+    console.log("Starting download:", dataToSend);
 
     const response = await fetch('http://localhost:5000/youtube', {
       method: 'POST',
@@ -119,7 +119,6 @@ const handleDownload = async () => {
       return;
     }
 
-    
     const downloadUrl = `http://localhost:5000/downloads/${encodeURIComponent(filename)}`;
     const a = document.createElement('a');
     a.href = downloadUrl;
@@ -129,11 +128,43 @@ const handleDownload = async () => {
     a.remove();
 
     setMessage(`Download started: ${filename}`);
+
+    
+    try {
+      const notifyResponse = await fetch('http://localhost:5000/cleaner', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          filename,
+          status: "completed",
+        }),
+      });
+
+      if (!notifyResponse.ok) {
+        console.warn("Server did not accept download completion notification.");
+      } else {
+        console.log("Server notified of download completion.");
+      }
+    } catch (notifyErr) {
+      console.error("Failed to notify server about download completion", notifyErr);
+    }
+
   } catch (err) {
     setError("Network error or download failed.");
     console.error(err);
+
+
+    await fetch('http://localhost:5000/cleaner', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        filename: null,
+        status: "failed",
+      }),
+    }).catch(e => console.error("Failed to notify server about failed download:", e));
   }
 };
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
