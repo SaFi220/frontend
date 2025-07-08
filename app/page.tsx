@@ -22,6 +22,7 @@ const Index = () => {
   const [format, setFormat] = useState('mp4-1080p');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const platforms = [
     { id: 'youtube', name: 'YouTube', icon: Youtube, color: 'text-red-500', bgColor: 'bg-red-50' },
@@ -60,15 +61,17 @@ const Index = () => {
     }
   ];
   var site = "";
-
+  var port = 0;
 
 
 const handleDownload = async () => {
   setMessage('');
   setError('');
+  setLoading(true); // Start loading
 
   if (!url.trim()) {
     setError("Please enter a URL!");
+    setLoading(false);
     return;
   }
 
@@ -79,16 +82,19 @@ const handleDownload = async () => {
       isValidUrl = true;
     } else {
       setError("Invalid URL protocol. Must be http:// or https://");
+      setLoading(false);
       return;
     }
   } catch (e) {
     setError("Invalid URL format. Please enter a complete and valid URL.");
     console.error("URL validation error:", e);
+    setLoading(false);
     return;
   }
 
   if (!format) {
     setError("Please select a download format");
+    setLoading(false);
     return;
   }
 
@@ -101,30 +107,22 @@ const handleDownload = async () => {
 
     console.log("Starting download:", dataToSend);
 
-    if(platforms.find(p => p.id === activeTab)?.name=== "YouTube")
-    {
-       site = 'http://localhost:5000/youtube';
-    }
-    if(platforms.find(p => p.id === activeTab)?.name === "Twitch")
-    {
+    if(platforms.find(p => p.id === activeTab)?.name === "YouTube") {
+      site = 'http://localhost:5000/youtube';
+      port = 5000;
+    } else if(platforms.find(p => p.id === activeTab)?.name === "Twitch") {
       site = 'http://localhost:5002/twitch';
-    }
-
-    if(platforms.find(p => p.id === activeTab)?.name === "Instagram")
-    {
+      port = 5002;
+    } else if(platforms.find(p => p.id === activeTab)?.name === "Instagram") {
       site = 'http://localhost:5003/instagram';
-    }
-
-    if(platforms.find(p => p.id === activeTab)?.name === "TikTok")
-    {
+      port = 5003;
+    } else if(platforms.find(p => p.id === activeTab)?.name === "TikTok") {
       site = 'http://localhost:5004/tiktok';
-    }
-
-    if(platforms.find(p => p.id === activeTab)?.name === "Kick")
-    {
+      port = 5004;
+    } else if(platforms.find(p => p.id === activeTab)?.name === "Kick") {
       site = 'http://localhost:5005/kick';
+      port = 5005;
     }
-
 
     const response = await fetch(site, {
       method: 'POST',
@@ -135,6 +133,7 @@ const handleDownload = async () => {
     if (!response.ok) {
       const errorData = await response.json();
       setError(errorData.error || "Failed to start download.");
+      setLoading(false);
       return;
     }
 
@@ -142,10 +141,11 @@ const handleDownload = async () => {
     const filename = respData.filename;
     if (!filename) {
       setError("No filename received from server.");
+      setLoading(false);
       return;
     }
 
-    const downloadUrl = `http://localhost:5000/downloads/${encodeURIComponent(filename)}`;
+    const downloadUrl = `http://localhost:${port}/downloads/${encodeURIComponent(filename)}`;
     const a = document.createElement('a');
     a.href = downloadUrl;
     a.download = filename; 
@@ -154,8 +154,8 @@ const handleDownload = async () => {
     a.remove();
 
     setMessage(`Download started: ${filename}`);
+    setLoading(false); // Stop loading
 
-    
     try {
       const notifyResponse = await fetch('http://localhost:5001/cleaner', {
         method: 'POST',
@@ -175,7 +175,7 @@ const handleDownload = async () => {
   } catch (err) {
     setError("Network error or download failed.");
     console.error(err);
-
+    setLoading(false);
 
     await fetch('http://localhost:5001/cleaner', {
       method: 'POST',
@@ -184,6 +184,7 @@ const handleDownload = async () => {
     }).catch(e => console.error("Failed to notify server about failed download:", e));
   }
 };
+
 
 
   return (
@@ -344,13 +345,47 @@ const handleDownload = async () => {
                 </SelectContent>
               </Select>
               <Button
-                onClick={handleDownload}
-                size="lg"
-                className="h-14 px-8 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 sm:ml-auto"
-              >
-                <Download className="h-5 w-5 mr-2" />
-                Download
-              </Button>
+  onClick={handleDownload}
+  size="lg"
+  disabled={loading} // Disable when loading
+  className={`h-14 px-8 ${
+    loading
+      ? "bg-gray-400 cursor-not-allowed"
+      : "bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+  } text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 sm:ml-auto`}
+>
+  {loading ? (
+    <>
+      <svg
+        className="animate-spin h-5 w-5 mr-2 text-white"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          className="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          strokeWidth="4"
+        ></circle>
+        <path
+          className="opacity-75"
+          fill="currentColor"
+          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+        ></path>
+      </svg>
+      Preparing...
+    </>
+  ) : (
+    <>
+      <Download className="h-5 w-5 mr-2" />
+      Download
+    </>
+  )}
+</Button>
+
             </div>
 
             <div className="text-center text-sm text-gray-500">
