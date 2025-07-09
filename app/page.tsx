@@ -1,4 +1,4 @@
-'use client'; // This directive is crucial for client-side components in Next.js App Router
+'use client'; 
 
 import { useState } from 'react';
 import { Youtube, Twitch, Instagram, Download, Play, Star, Shield, Heart } from 'lucide-react';
