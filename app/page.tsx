@@ -1,8 +1,7 @@
-// app/page.tsx
 'use client'; // This directive is crucial for client-side components in Next.js App Router
 
 import { useState } from 'react';
-import { Youtube, Twitch, Instagram, Download, Play, Star, Shield, Zap,Heart } from 'lucide-react';
+import { Youtube, Twitch, Instagram, Download, Play, Star, Shield, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,7 +12,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { platform } from 'os';
 import { saveAs } from 'file-saver';
 
 const Index = () => {
@@ -29,7 +27,6 @@ const Index = () => {
     { id: 'twitch', name: 'Twitch', icon: Twitch, color: 'text-purple-500', bgColor: 'bg-purple-50' },
     { id: 'instagram', name: 'Instagram', icon: Instagram, color: 'text-pink-500', bgColor: 'bg-pink-50' },
     { id: 'tiktok', name: 'TikTok', icon: Play, color: 'text-black', bgColor: 'bg-gray-50' },
-    { id: 'kick', name: 'Kick', icon: Zap, color: 'text-green-500', bgColor: 'bg-green-50' },
   ];
 
   const mp4Formats = [
@@ -60,132 +57,115 @@ const Index = () => {
       description: 'Support for HD, 4K and multiple format options'
     }
   ];
-  var site = "";
-  var port = 0;
 
+  let site = "";
+  let port = 0;
 
-const handleDownload = async () => {
-  setMessage('');
-  setError('');
-  setLoading(true); // Start loading
+  const handleDownload = async () => {
+    setMessage('');
+    setError('');
+    setLoading(true); // Start loading
 
-  if (!url.trim()) {
-    setError("Please enter a URL!");
-    setLoading(false);
-    return;
-  }
-
-  let isValidUrl = false;
-  try {
-    const urlObj = new URL(url);
-    if (urlObj.protocol === 'http:' || urlObj.protocol === 'https:') {
-      isValidUrl = true;
-    } else {
-      setError("Invalid URL protocol. Must be http:// or https://");
+    if (!url.trim()) {
+      setError("Please enter a URL!");
       setLoading(false);
       return;
     }
-  } catch (e) {
-    setError("Invalid URL format. Please enter a complete and valid URL.");
-    console.error("URL validation error:", e);
-    setLoading(false);
-    return;
-  }
-
-  if (!format) {
-    setError("Please select a download format");
-    setLoading(false);
-    return;
-  }
-
-  try {
-    const dataToSend = {
-      url,
-      format,
-      platform: platforms.find(p => p.id === activeTab)?.name || 'Unknown',
-    };
-
-    console.log("Starting download:", dataToSend);
-
-    if(platforms.find(p => p.id === activeTab)?.name === "YouTube") {
-      site = 'http://localhost:5000/youtube';
-      port = 5000;
-    } else if(platforms.find(p => p.id === activeTab)?.name === "Twitch") {
-      site = 'http://localhost:5002/twitch';
-      port = 5002;
-    } else if(platforms.find(p => p.id === activeTab)?.name === "Instagram") {
-      site = 'http://localhost:5003/instagram';
-      port = 5003;
-    } else if(platforms.find(p => p.id === activeTab)?.name === "TikTok") {
-      site = 'http://localhost:5004/tiktok';
-      port = 5004;
-    } else if(platforms.find(p => p.id === activeTab)?.name === "Kick") {
-      site = 'http://localhost:5005/kick';
-      port = 5005;
-    }
-
-    const response = await fetch(site, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(dataToSend),
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json();
-      setError(errorData.error || "Failed to start download.");
-      setLoading(false);
-      return;
-    }
-
-    const respData = await response.json();
-    const filename = respData.filename;
-    if (!filename) {
-      setError("No filename received from server.");
-      setLoading(false);
-      return;
-    }
-
-    const downloadUrl = `http://localhost:${port}/downloads/${encodeURIComponent(filename)}`;
-    const a = document.createElement('a');
-    a.href = downloadUrl;
-    a.download = filename; 
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    setMessage(`Download started: ${filename}`);
-    setLoading(false); // Stop loading
 
     try {
-      const notifyResponse = await fetch('http://localhost:5001/cleaner', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({status: "completed" }),
-      });
-
-      if (!notifyResponse.ok) {
-        console.warn("Server did not accept download completion notification.");
-      } else {
-        console.log("Server notified of download completion.");
+      const urlObj = new URL(url);
+      if (urlObj.protocol !== 'http:' && urlObj.protocol !== 'https:') {
+        setError("Invalid URL protocol. Must be http:// or https://");
+        setLoading(false);
+        return;
       }
-    } catch (notifyErr) {
-      console.error("Failed to notify server about download completion", notifyErr);
+    } catch (e) {
+      setError("Invalid URL format. Please enter a complete and valid URL.");
+      setLoading(false);
+      return;
     }
 
-  } catch (err) {
-    setError("Network error or download failed.");
-    console.error(err);
-    setLoading(false);
+    if (!format) {
+      setError("Please select a download format");
+      setLoading(false);
+      return;
+    }
 
-    await fetch('http://localhost:5001/cleaner', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({status: "failed"}),
-    }).catch(e => console.error("Failed to notify server about failed download:", e));
-  }
-};
+    try {
+      const dataToSend = {
+        url,
+        format,
+        platform: platforms.find(p => p.id === activeTab)?.name || 'Unknown',
+      };
 
+      if (activeTab === 'youtube') {
+        site = 'http://localhost:5000/youtube';
+        port = 5000;
+      } else if (activeTab === 'twitch') {
+        site = 'http://localhost:5002/twitch';
+        port = 5002;
+      } else if (activeTab === 'instagram') {
+        site = 'http://localhost:5003/instagram';
+        port = 5003;
+      } else if (activeTab === 'tiktok') {
+        site = 'http://localhost:5004/tiktok';
+        port = 5004;
+      }
 
+      const response = await fetch(site, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dataToSend),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        setError(errorData.error || "Failed to start download.");
+        setLoading(false);
+        return;
+      }
+
+      const respData = await response.json();
+      const filename = respData.filename;
+      if (!filename) {
+        setError("No filename received from server.");
+        setLoading(false);
+        return;
+      }
+
+      const downloadUrl = `http://localhost:${port}/downloads/${encodeURIComponent(filename)}`;
+      const a = document.createElement('a');
+      a.href = downloadUrl;
+      a.download = filename; 
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      setMessage(`Download started: ${filename}`);
+      setLoading(false);
+
+      try {
+        await fetch('http://localhost:5001/cleaner', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: "completed" }),
+        });
+      } catch (notifyErr) {
+        console.error("Failed to notify server about download completion", notifyErr);
+      }
+
+    } catch (err) {
+      setError("Network error or download failed.");
+      console.error(err);
+      setLoading(false);
+
+      await fetch('http://localhost:5001/cleaner', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: "failed" }),
+      }).catch(e => console.error("Failed to notify server about failed download:", e));
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
@@ -242,7 +222,6 @@ const handleDownload = async () => {
           </div>
         </div>
       </nav>
-
 
       {/* Hero Section */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24">
