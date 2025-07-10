@@ -249,7 +249,7 @@ const Index = () => {
             </h1>
             
             <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed animate-fade-in">
-              Fast, secure, and completely ad free video downloads with support for HD, 4K, and audio formats
+              Fast, secure, and completely ad free video downloads with support for HD, and audio formats
             </p>
           </div>
 
@@ -368,7 +368,7 @@ const Index = () => {
             </div>
 
             <div className="text-center text-sm text-gray-500">
-              Supported formats: MP4, MP3, AVI, MOV • Quality: HD, 4K available
+              Supported formats: MP4, MP3 • Quality: HD 
             </div>
           </CardContent>
         </Card>
