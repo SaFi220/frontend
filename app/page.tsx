@@ -15,6 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import Head from "next/head";
 
 const Index = () => {
   const [url, setUrl] = useState('');
@@ -161,6 +162,11 @@ const Index = () => {
   };
 
   return (
+  <>
+    <Head>
+        <title>VideoGrab - Download Videos Ad Free</title>
+        <meta name="description" content="Fast, secure, and ad-free video downloads from any platform" />
+      </Head>
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
       {/* Navigation Bar */}
       <nav className="bg-white/80 backdrop-blur-lg border-b border-gray-200 sticky top-0 z-50">
@@ -379,6 +385,7 @@ const Index = () => {
         </div>
       </footer>
     </div>
+    </>
   );
 };
 
