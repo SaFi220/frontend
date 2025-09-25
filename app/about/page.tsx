@@ -1,5 +1,5 @@
-
 import { Heart, Coffee, Star, Users, Shield, Download } from 'lucide-react';
+import Link from 'next/link'; // Correct import for Next.js Link
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -39,12 +39,12 @@ const About = () => {
             </div>
             
             <div className="flex items-center space-x-6">
-              <a href="/" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">
+              <Link href="/" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">
                 Downloader
-              </a>
-              <a href="/about" className="text-blue-600 font-medium">
+              </Link>
+              <Link href="/about" className="text-blue-600 font-medium">
                 About
-              </a>
+              </Link>
             </div>
           </div>
         </div>
